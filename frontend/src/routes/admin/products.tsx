@@ -330,25 +330,58 @@ function ProductForm({
     toast.success("Image added from URL");
   };
 
+  const compressImageFile = (file: File, maxDim = 1000, quality = 0.82): Promise<string> => {
+    return new Promise((resolve) => {
+      if (!file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result ?? ""));
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const raw = String(e.target?.result ?? "");
+        const img = new Image();
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            resolve(raw);
+            return;
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => resolve(raw);
+        img.src = raw;
+      };
+      reader.onerror = () => resolve("");
+      reader.readAsDataURL(file);
+    });
+  };
+
   const handleFileUpload = (files: FileList | null) => {
     if (!files || !files.length) return;
     const fileList = Array.from(files);
-    Promise.all(
-      fileList.map(
-        (file) =>
-          new Promise<string>((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(String(reader.result ?? ""));
-            reader.onerror = () => reject(reader.error);
-            reader.readAsDataURL(file);
-          }),
-      ),
-    )
+    Promise.all(fileList.map((file) => compressImageFile(file)))
       .then((uploaded) => {
         const valid = uploaded.filter(Boolean);
         if (valid.length) {
           set("images", [...form.images, ...valid]);
-          toast.success(valid.length > 1 ? `${valid.length} images added` : "Image added");
+          toast.success(valid.length > 1 ? `${valid.length} images optimized & added` : "Image optimized & added");
         }
       })
       .catch(() => toast.error("Failed to read image files"));

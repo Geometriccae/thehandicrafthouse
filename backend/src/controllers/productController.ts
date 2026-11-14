@@ -22,8 +22,27 @@ function getCategoryAliases(cat: string): string[] {
   return Array.from(aliases);
 }
 
+interface CacheEntry {
+  data: any;
+  timestamp: number;
+}
+const productsCache = new Map<string, CacheEntry>();
+const CACHE_TTL_MS = 60 * 1000; // 60 seconds TTL
+
+export function clearProductsCache(): void {
+  productsCache.clear();
+}
+
 export async function getProducts(req: Request, res: Response): Promise<void> {
   try {
+    const cacheKey = JSON.stringify(req.query);
+    const cached = productsCache.get(cacheKey);
+    const now = Date.now();
+    if (cached && now - cached.timestamp < CACHE_TTL_MS) {
+      res.json(cached.data);
+      return;
+    }
+
     const {
       category,
       status,
@@ -81,14 +100,17 @@ export async function getProducts(req: Request, res: Response): Promise<void> {
       Product.countDocuments(query),
     ]);
 
-    res.json({
+    const responsePayload = {
       success: true,
       count: products.length,
       total,
       page: pageNum,
       totalPages: Math.ceil(total / limitNum),
       data: products,
-    });
+    };
+
+    productsCache.set(cacheKey, { data: responsePayload, timestamp: Date.now() });
+    res.json(responsePayload);
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message });
   }
@@ -178,6 +200,7 @@ export async function createProduct(req: Request, res: Response): Promise<void> 
     if (product) {
       Object.assign(product, normalizedData);
       await product.save();
+      clearProductsCache();
       res.json({ success: true, message: "Product updated successfully", data: product });
       return;
     }
@@ -186,6 +209,7 @@ export async function createProduct(req: Request, res: Response): Promise<void> 
     const createPayload = _id && _id.match(/^[0-9a-fA-F]{24}$/) ? { ...rest, _id } : rest;
 
     product = await Product.create(createPayload);
+    clearProductsCache();
 
     res.status(201).json({ success: true, message: "Product created successfully", data: product });
   } catch (error: any) {
@@ -219,6 +243,7 @@ export async function updateProduct(req: Request, res: Response): Promise<void> 
       return;
     }
 
+    clearProductsCache();
     res.json({ success: true, message: "Product updated successfully", data: product });
   } catch (error: any) {
     if (error.code === 11000) {
@@ -258,6 +283,7 @@ export async function updateStock(req: Request, res: Response): Promise<void> {
       return;
     }
 
+    clearProductsCache();
     res.json({ success: true, message: "Stock updated", data: product });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message });
@@ -283,6 +309,7 @@ export async function softDeleteProduct(req: Request, res: Response): Promise<vo
       res.status(404).json({ success: false, message: "Product not found" });
       return;
     }
+    clearProductsCache();
     res.json({ success: true, message: "Product moved to deleted tab", data: product });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message });
@@ -308,6 +335,7 @@ export async function restoreProduct(req: Request, res: Response): Promise<void>
       res.status(404).json({ success: false, message: "Product not found" });
       return;
     }
+    clearProductsCache();
     res.json({ success: true, message: "Product restored to active status", data: product });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message });
@@ -330,6 +358,7 @@ export async function hardDeleteProduct(req: Request, res: Response): Promise<vo
     }
 
     // Always succeed so the product is purged from UI even if already removed from DB
+    clearProductsCache();
     res.json({ success: true, message: "Product permanently deleted" });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message });
