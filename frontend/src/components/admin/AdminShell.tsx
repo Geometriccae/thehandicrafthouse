@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquareHeart,
   Package,
   Settings,
   ShoppingCart,
@@ -40,7 +41,10 @@ const NAV = [
   },
   {
     group: "System",
-    items: [{ to: "/admin/settings", label: "Settings", icon: Settings }],
+    items: [
+      { to: "/admin/feedback", label: "Beta Feedback", icon: MessageSquareHeart },
+      { to: "/admin/settings", label: "Settings", icon: Settings },
+    ],
   },
 ] as const;
 

@@ -21,6 +21,7 @@ import { Footer } from "@/components/site/Footer";
 import { CartDrawer } from "@/components/site/CartDrawer";
 import { AuthModal } from "@/components/site/AuthModal";
 import { FloatingContact } from "@/components/site/FloatingContact";
+import { BetaFeedbackWidget } from "@/components/site/BetaFeedbackWidget";
 
 function NotFoundComponent() {
   return (
@@ -156,6 +157,7 @@ function RootComponent() {
             <CartDrawer />
             <AuthModal />
             <FloatingContact />
+            <BetaFeedbackWidget />
           </ShopProvider>
         )}
       </AdminAuthProvider>
