@@ -40,7 +40,6 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
             <li><Link to="/about" className="link-underline hover:text-foreground">Our story</Link></li>
             <li><Link to="/artisans" className="link-underline hover:text-foreground">Artisans</Link></li>
-            <li><Link to="/sustainability" className="link-underline hover:text-foreground">Sustainability</Link></li>
             <li><Link to="/contact" className="link-underline hover:text-foreground">Contact</Link></li>
           </ul>
         </div>

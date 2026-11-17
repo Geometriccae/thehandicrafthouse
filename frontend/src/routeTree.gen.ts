@@ -19,7 +19,6 @@ import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ShopRouteImport } from './routes/shop'
-import { Route as SustainabilityRouteImport } from './routes/sustainability'
 import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminCustomersRouteImport } from './routes/admin/customers'
@@ -85,11 +84,6 @@ const ProductsRoute = ProductsRouteImport.update({
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SustainabilityRoute = SustainabilityRouteImport.update({
-  id: '/sustainability',
-  path: '/sustainability',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WishlistRoute = WishlistRouteImport.update({
@@ -185,7 +179,6 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/products': typeof ProductsRoute
   '/shop': typeof ShopRoute
-  '/sustainability': typeof SustainabilityRoute
   '/wishlist': typeof WishlistRoute
   '/admin/customers': typeof AdminCustomersRouteWithChildren
   '/admin/dashboard': typeof AdminDashboardRoute
@@ -213,7 +206,6 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/products': typeof ProductsRoute
   '/shop': typeof ShopRoute
-  '/sustainability': typeof SustainabilityRoute
   '/wishlist': typeof WishlistRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/feedback': typeof AdminFeedbackRoute
@@ -241,7 +233,6 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/products': typeof ProductsRoute
   '/shop': typeof ShopRoute
-  '/sustainability': typeof SustainabilityRoute
   '/wishlist': typeof WishlistRoute
   '/admin/customers': typeof AdminCustomersRouteWithChildren
   '/admin/dashboard': typeof AdminDashboardRoute
@@ -272,7 +263,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/products'
     | '/shop'
-    | '/sustainability'
     | '/wishlist'
     | '/admin/customers'
     | '/admin/dashboard'
@@ -300,7 +290,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/products'
     | '/shop'
-    | '/sustainability'
     | '/wishlist'
     | '/admin/dashboard'
     | '/admin/feedback'
@@ -327,7 +316,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/products'
     | '/shop'
-    | '/sustainability'
     | '/wishlist'
     | '/admin/customers'
     | '/admin/dashboard'
@@ -357,7 +345,6 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ProductsRoute: typeof ProductsRoute
   ShopRoute: typeof ShopRoute
-  SustainabilityRoute: typeof SustainabilityRoute
   WishlistRoute: typeof WishlistRoute
   ProductProductIdRoute: typeof ProductProductIdRoute
 }
@@ -432,13 +419,6 @@ declare module '@tanstack/react-router' {
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sustainability': {
-      id: '/sustainability'
-      path: '/sustainability'
-      fullPath: '/sustainability'
-      preLoaderRoute: typeof SustainabilityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wishlist': {
@@ -623,7 +603,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ProductsRoute: ProductsRoute,
   ShopRoute: ShopRoute,
-  SustainabilityRoute: SustainabilityRoute,
   WishlistRoute: WishlistRoute,
   ProductProductIdRoute: ProductProductIdRoute,
 }
