@@ -23,9 +23,10 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="eyebrow">Shop</h4>
+          <h4 className="eyebrow">Shop & Explore</h4>
           <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-            <li><Link to="/products" className="link-underline hover:text-foreground">All products</Link></li>
+            <li><Link to="/shop" className="link-underline hover:text-foreground">Shop Store</Link></li>
+            <li><Link to="/products" className="link-underline hover:text-foreground">Products & Crafts</Link></li>
             <li><Link to="/collections" className="link-underline hover:text-foreground">Collections</Link></li>
             <li><Link to="/wishlist" className="link-underline hover:text-foreground">Wishlist</Link></li>
             <li><Link to="/cart" className="link-underline hover:text-foreground">Cart</Link></li>
