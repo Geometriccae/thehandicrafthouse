@@ -4,20 +4,20 @@ import { Product } from "../models/Product.js";
 function getCategoryAliases(cat: string): string[] {
   const clean = cat.toLowerCase().trim().replace(/^cat_/, "");
   const aliases = new Set<string>([cat, clean, `cat_${clean}`]);
-  if (clean.includes("light")) {
-    ["lighting", "cat_lighting", "Lighting", "lights"].forEach((a) => aliases.add(a));
-  } else if (clean.includes("kitchen") || clean.includes("dining")) {
-    ["kitchen", "cat_kitchen", "Kitchen", "Kitchen & Dining", "kitchenware"].forEach((a) => aliases.add(a));
-  } else if (clean.includes("storage") || clean.includes("basket")) {
-    ["storage", "cat_storage", "Storage", "Storage & Baskets", "baskets"].forEach((a) => aliases.add(a));
-  } else if (clean.includes("furnitur") || clean.includes("chair") || clean.includes("table")) {
-    ["furniture", "cat_furniture", "Furniture"].forEach((a) => aliases.add(a));
-  } else if (clean.includes("office") || clean.includes("desk")) {
-    ["office", "cat_office", "Office", "Office & Desk"].forEach((a) => aliases.add(a));
-  } else if (clean.includes("decor") || clean.includes("décor") || clean.includes("wall")) {
-    ["decor", "cat_decor", "Home Decor", "Home Décor", "decorating"].forEach((a) => aliases.add(a));
+  if (clean.includes("util") || clean.includes("kitchen") || clean.includes("storage") || clean.includes("basket") || clean.includes("dining")) {
+    ["utility", "cat_utility", "Utility crafts", "Utility", "kitchen", "cat_kitchen", "Kitchen", "Kitchen & Dining", "storage", "cat_storage", "Storage", "Storage & Baskets"].forEach((a) => aliases.add(a));
+  } else if (clean.includes("decor") || clean.includes("décor") || clean.includes("wall") || clean.includes("mural") || clean.includes("light")) {
+    ["decor", "cat_decor", "Home Décor", "Home Decor", "decorating", "lighting", "cat_lighting", "Lighting", "lights"].forEach((a) => aliases.add(a));
+  } else if (clean.includes("office") || clean.includes("ambience") || clean.includes("desk")) {
+    ["office", "cat_office", "Office Ambience", "Office", "Office & Desk"].forEach((a) => aliases.add(a));
+  } else if (clean.includes("vastu") || clean.includes("mandala") || clean.includes("spiritual")) {
+    ["vastu", "cat_vastu", "Vastu items", "Vastu"].forEach((a) => aliases.add(a));
   } else if (clean.includes("gift")) {
-    ["gifting", "gifts", "cat_gifts", "cat_gifting", "Gifting", "Gifts"].forEach((a) => aliases.add(a));
+    ["gifting", "gifts", "cat_gifts", "cat_gifting", "Gifts", "Gifting"].forEach((a) => aliases.add(a));
+  } else if (clean.includes("contemp") || clean.includes("interior") || clean.includes("furnitur") || clean.includes("chair") || clean.includes("table")) {
+    ["contemporary", "cat_contemporary", "Contemporary Interiors", "Contemporary", "furniture", "cat_furniture", "Furniture"].forEach((a) => aliases.add(a));
+  } else if (clean.includes("accessor") || clean.includes("bag") || clean.includes("jewel") || clean.includes("saree") || clean.includes("dupatta") || clean.includes("mat")) {
+    ["accessories", "cat_accessories", "Accessories"].forEach((a) => aliases.add(a));
   }
   return Array.from(aliases);
 }

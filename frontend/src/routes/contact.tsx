@@ -40,7 +40,7 @@ function Contact() {
       <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.2fr]">
         <Reveal className="space-y-4">
           <a
-            href="tel:+919876543210"
+            href="tel:+919962451983"
             className="card-lift flex items-center gap-4 rounded-3xl border border-border bg-card p-6"
           >
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
@@ -48,12 +48,12 @@ function Contact() {
             </span>
             <span>
               <span className="block font-ui text-sm">Call us</span>
-              <span className="block text-muted-foreground">+91 98765 43210</span>
+              <span className="block text-muted-foreground">+91 99624 51983</span>
             </span>
           </a>
 
           <a
-            href="https://wa.me/919876543210?text=Hi%20The%20Handicraft%20House"
+            href="https://wa.me/919962451983?text=Hi%20The%20Handicraft%20House"
             target="_blank"
             rel="noreferrer"
             className="card-lift flex items-center gap-4 rounded-3xl border border-border bg-card p-6"
@@ -63,12 +63,12 @@ function Contact() {
             </span>
             <span>
               <span className="block font-ui text-sm">WhatsApp</span>
-              <span className="block text-muted-foreground">Chat with the studio</span>
+              <span className="block text-muted-foreground">+91 99624 51983</span>
             </span>
           </a>
 
           <a
-            href="mailto:hello@bamboocraft.com"
+            href="mailto:contact@thehandicrafthouse.com"
             className="card-lift flex items-center gap-4 rounded-3xl border border-border bg-card p-6"
           >
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary">
@@ -76,14 +76,14 @@ function Contact() {
             </span>
             <span>
               <span className="block font-ui text-sm">Email</span>
-              <span className="block text-muted-foreground">hello@bamboocraft.com</span>
+              <span className="block text-muted-foreground">contact@thehandicrafthouse.com</span>
             </span>
           </a>
 
           <div className="rounded-3xl border border-border bg-card p-6">
             <p className="flex items-start gap-3 text-muted-foreground">
               <MapPin className="mt-0.5 h-5 w-5 text-primary" />
-              Studio 14, Green Mile, Guwahati, Assam 781001
+              The Handicraft House, India
             </p>
             <p className="mt-3 flex items-start gap-3 text-muted-foreground">
               <Clock className="mt-0.5 h-5 w-5 text-primary" />

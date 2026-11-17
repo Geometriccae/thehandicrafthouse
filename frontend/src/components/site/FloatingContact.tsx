@@ -1,7 +1,7 @@
 import { MessageCircle, Phone } from "lucide-react";
 
-const PHONE = "+919876543210";
-const WHATSAPP = "919876543210";
+const PHONE = "+919962451983";
+const WHATSAPP = "919962451983";
 
 export function FloatingContact() {
   return (

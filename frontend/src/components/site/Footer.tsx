@@ -47,19 +47,19 @@ export function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li className="flex items-center gap-2.5">
               <Phone className="h-4 w-4 text-primary" />
-              <a href="tel:+919876543210" className="hover:text-foreground">+91 98765 43210</a>
+              <a href="tel:+919962451983" className="hover:text-foreground">+91 99624 51983</a>
             </li>
             <li className="flex items-center gap-2.5">
               <Mail className="h-4 w-4 text-primary" />
-              <a href="mailto:hello@bamboocraft.com" className="hover:text-foreground">hello@bamboocraft.com</a>
+              <a href="mailto:contact@thehandicrafthouse.com" className="hover:text-foreground">contact@thehandicrafthouse.com</a>
             </li>
             <li className="flex items-center gap-2.5">
               <Instagram className="h-4 w-4 text-primary" />
-              <span>@bamboocraft.studio</span>
+              <span>@thehandicrafthouse</span>
             </li>
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 text-primary" />
-              <span>Studio 14, Green Mile, Guwahati</span>
+              <span>The Handicraft House, India</span>
             </li>
           </ul>
         </div>
@@ -67,8 +67,8 @@ export function Footer() {
 
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 font-ui text-xs text-muted-foreground md:flex-row md:items-center md:justify-between md:px-8">
-          <p>© {new Date().getFullYear()} The Handicraft House. Grown, cut and woven by hand.</p>
-          <p>Plastic-free packaging · Carbon-neutral delivery</p>
+          <p>© {new Date().getFullYear()} The Handicraft House. Preserving Heritage. Empowering Artisans.</p>
+          <p>Ethnic · Eco-friendly · Biodegradable · Sustainable</p>
         </div>
       </div>
     </footer>
