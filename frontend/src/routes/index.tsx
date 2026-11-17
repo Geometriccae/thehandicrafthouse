@@ -7,6 +7,7 @@ import { Leaf } from "@/components/site/Leaf";
 import { ProductCard } from "@/components/site/ProductCard";
 import { useShop } from "@/lib/shop-store";
 import { categories, products } from "@/data/products";
+import { CRAFT_TRADITIONS } from "@/data/crafts";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,90 +28,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-
-const CRAFT_TRADITIONS = [
-  {
-    name: "Madhubani Art",
-    origin: "Mithila, Bihar",
-    description:
-      "Vibrant folk art from Mithila, hand-painted with natural dyes on paper and cloth. Each piece tells stories of deities, folklore, and nature, making it a timeless wall décor treasure.",
-    culturalSignificance:
-      "Traditionally painted on walls during weddings and festivals, they depict Hindu deities, folklore, and nature, symbolizing prosperity and divine blessings.",
-    products: ["Paintings", "Dupattas", "Sarees", "Wall Hangings", "Accessories", "Yoga Mats"],
-    categoryLink: "decor",
-  },
-  {
-    name: "Sikki Grass Crafts",
-    origin: "Rural Bihar & Eastern India",
-    description:
-      "Eco-friendly baskets, toys, and ornaments woven from golden Sikki grass by rural women artisans. Lightweight yet durable, perfect for sustainable living and gifting.",
-    culturalSignificance:
-      "These hand-crafted items are often gifted during marriages and festivals, representing fertility and abundance.",
-    products: [
-      "Baskets",
-      "Storage Boxes",
-      "Wall Hangings",
-      "Kitchen Craft",
-      "Ornaments",
-      "Decorative Pieces",
-      "Picture Frames",
-      "Mats",
-    ],
-    categoryLink: "utility",
-  },
-  {
-    name: "Lippan Art",
-    origin: "Kutch, Gujarat",
-    description:
-      "A traditional decorative craft from the Kutch region of Gujarat, where artisans create intricate patterns using clay and hand-set mirrors. Its reflective designs bring warmth, elegance, and a distinctive ethnic charm to any space.",
-    culturalSignificance:
-      "Originating from the mud-relief walls of desert bhungas, the sparkling mirrors reflect light and invite positive energies.",
-    products: [
-      "Traditional Wall Murals",
-      "Coasters",
-      "Photo Frames",
-      "Jewellery Boxes",
-      "Everyday Utility Craft",
-    ],
-    categoryLink: "decor",
-  },
-  {
-    name: "Bamboo Crafts",
-    origin: "Assam & Northeast India",
-    description:
-      "One of our oldest and most sustainable handicraft traditions, showcasing the skill of artisans who transform natural bamboo into beautiful products that reflect local culture and eco-conscious living. These products are lightweight, durable, and biodegradable.",
-    culturalSignificance:
-      "An integral part of rural life and indigenous heritage, symbolizing resilience, endurance, and quiet harmony with nature.",
-    products: [
-      "Baskets",
-      "Storage Organisers",
-      "Trays",
-      "Photo Frames",
-      "Planters",
-      "Serving Ware",
-      "Home Décor",
-    ],
-    categoryLink: "utility",
-  },
-  {
-    name: "Warli Art",
-    origin: "Maharashtra",
-    description:
-      "A folk art form from Maharashtra, known for its simple yet expressive geometric depictions of village life, nature, festivals, and community traditions. Its timeless visual language reflects harmony between people and the natural world.",
-    culturalSignificance:
-      "Centuries-old tribal storytelling painted with rice paste, expressing joyful community celebrations and oneness with the cosmos.",
-    products: [
-      "Hand-Painted Coasters",
-      "Trays",
-      "Mugs",
-      "Stationery",
-      "Tote Bags",
-      "Home Décor",
-      "Accessories",
-    ],
-    categoryLink: "accessories",
-  },
-];
 
 function Home() {
   const { products: liveProducts } = useShop();

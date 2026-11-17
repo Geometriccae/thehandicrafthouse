@@ -18,14 +18,14 @@ export function Footer() {
             </span>
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Handcrafted bamboo pieces made by independent artisans, built to outlive trends.
+            Authentic handcrafted creations from independent artisan communities across India, preserving centuries of heritage.
           </p>
         </div>
 
         <div>
           <h4 className="eyebrow">Shop</h4>
           <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-            <li><Link to="/shop" className="link-underline hover:text-foreground">All products</Link></li>
+            <li><Link to="/products" className="link-underline hover:text-foreground">All products</Link></li>
             <li><Link to="/collections" className="link-underline hover:text-foreground">Collections</Link></li>
             <li><Link to="/wishlist" className="link-underline hover:text-foreground">Wishlist</Link></li>
             <li><Link to="/cart" className="link-underline hover:text-foreground">Cart</Link></li>

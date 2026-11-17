@@ -6,7 +6,7 @@ import logoImg from "@/assets/logo.jpg";
 
 const links = [
   { to: "/", label: "Home" },
-  { to: "/shop", label: "Shop" },
+  { to: "/products", label: "Products" },
   { to: "/collections", label: "Collections" },
   { to: "/artisans", label: "Artisans" },
   { to: "/sustainability", label: "Sustainability" },
