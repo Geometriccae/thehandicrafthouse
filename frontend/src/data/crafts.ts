@@ -1,4 +1,8 @@
 import madhubaniImg from "@/assets/madhubani-art.jpg";
+import sikkiImg from "@/assets/sikki-grass.jpg";
+import lippanImg from "@/assets/lippan-art.jpg";
+import bambooImg from "@/assets/bamboo-crafts.jpg";
+import warliImg from "@/assets/warli-art.jpg";
 
 export type CraftTradition = {
   name: string;
@@ -7,8 +11,8 @@ export type CraftTradition = {
   culturalSignificance: string;
   products: string[];
   categoryLink: string;
-  image?: string;
-  referenceCaption?: string;
+  image: string;
+  referenceCaption: string;
 };
 
 export const CRAFT_TRADITIONS: CraftTradition[] = [
@@ -50,6 +54,9 @@ export const CRAFT_TRADITIONS: CraftTradition[] = [
       "Mats",
     ],
     categoryLink: "utility",
+    image: sikkiImg,
+    referenceCaption:
+      "Handwoven golden Sikki grass storage boxes, handcrafted multi-tier utility baskets, and ornamental lids.",
   },
   {
     name: "Lippan Art",
@@ -66,6 +73,9 @@ export const CRAFT_TRADITIONS: CraftTradition[] = [
       "Everyday Utility Craft",
     ],
     categoryLink: "decor",
+    image: lippanImg,
+    referenceCaption:
+      "Intricate traditional circular mirror wall mural, handcrafted relief coasters, and embellished clay jewelry box.",
   },
   {
     name: "Bamboo Crafts",
@@ -84,6 +94,9 @@ export const CRAFT_TRADITIONS: CraftTradition[] = [
       "Home Décor",
     ],
     categoryLink: "utility",
+    image: bambooImg,
+    referenceCaption:
+      "Eco-friendly woven storage organizers, handcrafted tea tray, natural indoor planters, and wooden picture frame.",
   },
   {
     name: "Warli Art",
@@ -102,5 +115,8 @@ export const CRAFT_TRADITIONS: CraftTradition[] = [
       "Accessories",
     ],
     categoryLink: "accessories",
+    image: warliImg,
+    referenceCaption:
+      "Hand-painted terracotta mugs, artisanal canvas tote bag with Tarpa dance motif, coasters, and tribal stationery.",
   },
 ];

@@ -6,6 +6,10 @@ import office from "@/assets/p-office.jpg";
 import decor from "@/assets/p-decor.jpg";
 import gift from "@/assets/p-gift.jpg";
 import madhubaniImg from "@/assets/madhubani-art.jpg";
+import sikkiImg from "@/assets/sikki-grass.jpg";
+import lippanImg from "@/assets/lippan-art.jpg";
+import bambooImg from "@/assets/bamboo-crafts.jpg";
+import warliImg from "@/assets/warli-art.jpg";
 import { getApiBaseUrl, PRODUCTION_API_URL } from "@/lib/api";
 
 export type Product = {
@@ -61,13 +65,13 @@ export const categories: {
   blurb: string;
   image: string;
 }[] = [
-  { id: "utility", name: "Utility Crafts", blurb: "Baskets, boxes, trays & everyday kitchen crafts", image: storage },
+  { id: "utility", name: "Utility Crafts", blurb: "Baskets, boxes, trays & everyday kitchen crafts", image: sikkiImg },
   { id: "decor", name: "Home Décor", blurb: "Madhubani paintings, Lippan murals & wall accents", image: madhubaniImg },
-  { id: "office", name: "Office Ambience", blurb: "Organizers, stationery & calm, focused surfaces", image: office },
-  { id: "vastu", name: "Vastu Items", blurb: "Pious natural fibers, mandalas & positive energy flows", image: lamp },
+  { id: "office", name: "Office Ambience", blurb: "Organizers, stationery & calm, focused surfaces", image: bambooImg },
+  { id: "vastu", name: "Vastu Items", blurb: "Pious natural fibers, mandalas & positive energy flows", image: lippanImg },
   { id: "gifting", name: "Gifts", blurb: "Thoughtful creations carrying blessings & heritage", image: gift },
   { id: "contemporary", name: "Contemporary Interiors", blurb: "Where ancient craft meets modern living spaces", image: chair },
-  { id: "accessories", name: "Accessories", blurb: "Tote bags, hand-painted dupattas, mats & jewelry", image: kitchen },
+  { id: "accessories", name: "Accessories", blurb: "Tote bags, hand-painted dupattas, mats & jewelry", image: warliImg },
 ];
 
 const STORE_PRODUCTS_CACHE_KEY = "thh-store-products-v2";
