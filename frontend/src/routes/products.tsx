@@ -1,3 +1,4 @@
+
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Compass, HeartHandshake, Leaf, ShoppingBag, Sparkles, Sun } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
@@ -136,9 +137,27 @@ function ProductsPage() {
                       {tradition.culturalSignificance}
                     </p>
                   </div>
+
+                  {tradition.image && (
+                    <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-background shadow-xs">
+                      <div className="relative aspect-[16/10] overflow-hidden">
+                        <img
+                          src={tradition.image}
+                          alt={`${tradition.name} authentic creations reference`}
+                          className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                        />
+                      </div>
+                      {tradition.referenceCaption && (
+                        <div className="p-3.5 font-ui text-xs text-muted-foreground bg-secondary/40 border-t border-border/60">
+                          <span className="font-semibold text-foreground">Product Reference: </span>
+                          {tradition.referenceCaption}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
-                <div className="rounded-2xl border border-border bg-background/90 p-6 shadow-xs">
+                <div className="rounded-2xl border border-border bg-background/90 p-6 shadow-xs lg:sticky lg:top-28">
                   <p className="font-ui text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Products Made in This Craft
                   </p>

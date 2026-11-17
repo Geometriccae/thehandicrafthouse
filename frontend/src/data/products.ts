@@ -5,6 +5,7 @@ import chair from "@/assets/p-chair.jpg";
 import office from "@/assets/p-office.jpg";
 import decor from "@/assets/p-decor.jpg";
 import gift from "@/assets/p-gift.jpg";
+import madhubaniImg from "@/assets/madhubani-art.jpg";
 import { getApiBaseUrl, PRODUCTION_API_URL } from "@/lib/api";
 
 export type Product = {
@@ -61,7 +62,7 @@ export const categories: {
   image: string;
 }[] = [
   { id: "utility", name: "Utility Crafts", blurb: "Baskets, boxes, trays & everyday kitchen crafts", image: storage },
-  { id: "decor", name: "Home Décor", blurb: "Lippan murals, wall hangings & artistic accents", image: decor },
+  { id: "decor", name: "Home Décor", blurb: "Madhubani paintings, Lippan murals & wall accents", image: madhubaniImg },
   { id: "office", name: "Office Ambience", blurb: "Organizers, stationery & calm, focused surfaces", image: office },
   { id: "vastu", name: "Vastu Items", blurb: "Pious natural fibers, mandalas & positive energy flows", image: lamp },
   { id: "gifting", name: "Gifts", blurb: "Thoughtful creations carrying blessings & heritage", image: gift },

@@ -203,6 +203,18 @@ function Home() {
                         {tradition.culturalSignificance}
                       </p>
                     </div>
+
+                    {tradition.image && (
+                      <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-background shadow-xs">
+                        <div className="relative aspect-[16/10] overflow-hidden">
+                          <img
+                            src={tradition.image}
+                            alt={`${tradition.name} handcrafted reference`}
+                            className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   <div className="rounded-2xl border border-border bg-background p-6">

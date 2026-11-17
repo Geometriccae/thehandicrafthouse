@@ -1,3 +1,5 @@
+import madhubaniImg from "@/assets/madhubani-art.jpg";
+
 export type CraftTradition = {
   name: string;
   origin: string;
@@ -5,6 +7,8 @@ export type CraftTradition = {
   culturalSignificance: string;
   products: string[];
   categoryLink: string;
+  image?: string;
+  referenceCaption?: string;
 };
 
 export const CRAFT_TRADITIONS: CraftTradition[] = [
@@ -24,6 +28,9 @@ export const CRAFT_TRADITIONS: CraftTradition[] = [
       "Yoga Mats",
     ],
     categoryLink: "decor",
+    image: madhubaniImg,
+    referenceCaption:
+      "Framed hand-painted Peacock wall art, traditional temple tiles, and natural organic cotton dupatta.",
   },
   {
     name: "Sikki Grass Crafts",
