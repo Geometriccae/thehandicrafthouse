@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Mail, MapPin, Phone } from "lucide-react";
-import logoImg from "@/assets/logo.jpg";
+import logoImg from "@/assets/logo.png";
 
 export function Footer() {
   return (
@@ -11,7 +11,9 @@ export function Footer() {
             <img
               src={logoImg}
               alt="The Handicraft House"
-              className="h-11 w-auto rounded-lg object-contain bg-white p-0.5 shadow-xs border border-border/50"
+              width={48}
+              height={48}
+              className="h-12 w-auto rounded-lg object-contain bg-white p-0.5 shadow-xs border border-border/50"
             />
             <span className="font-brand text-[1.35rem] leading-none tracking-tight">
               The Handicraft <span className="text-primary not-italic">House</span>

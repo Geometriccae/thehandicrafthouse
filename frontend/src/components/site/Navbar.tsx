@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Heart, Menu, ShoppingBag, User2, X } from "lucide-react";
 import { useShop } from "@/lib/shop-store";
-import logoImg from "@/assets/logo.jpg";
+import logoImg from "@/assets/logo.png";
 
 const links = [
   { to: "/", label: "Home" },
@@ -43,7 +43,9 @@ export function Navbar() {
           <img
             src={logoImg}
             alt="The Handicraft House"
-            className="h-10 w-auto rounded-lg object-contain shadow-xs border border-border/50 bg-white"
+            width={48}
+            height={48}
+            className="h-11 md:h-12 w-auto rounded-lg object-contain shadow-xs border border-border/50 bg-white"
           />
           <span className="font-brand text-[1.35rem] leading-none tracking-tight md:text-[1.5rem]">
             The Handicraft <span className="text-primary not-italic">House</span>

@@ -28,12 +28,12 @@ const htmlContent = `<!DOCTYPE html>
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>The Handicraft House — Premium Handcrafted Bamboo Living</title>
-  <meta name="description" content="Luxury bamboo lamps, furniture, kitchenware and décor, handwoven by independent artisans. Sustainable, plastic-free, made to last."/>
+  <title>The Handicraft House — Preserving Heritage. Empowering Artisans.</title>
+  <meta name="description" content="Integrating handicraft into your home and surroundings isn't just a design choice; it's a lifestyle shift toward holistic wellbeing. Authentic Indian crafts from rural artisan communities."/>
   <meta name="author" content="The Handicraft House"/>
   <meta property="og:type" content="website"/>
-  <meta property="og:title" content="The Handicraft House — Premium Handcrafted Bamboo Living"/>
-  <meta property="og:description" content="Luxury bamboo lamps, furniture, kitchenware and décor, handwoven by independent artisans."/>
+  <meta property="og:title" content="The Handicraft House — Preserving Heritage. Empowering Artisans."/>
+  <meta property="og:description" content="Preserving Heritage. Empowering Artisans. Authentic Indian handcrafted creations for home, office and holistic living."/>
   <meta name="twitter:card" content="summary_large_image"/>
   <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
   <link rel="icon" href="/favicon.png" type="image/png"/>

@@ -15,7 +15,7 @@ import {
 import { useState, type ReactNode } from "react";
 import { useAdminAuth } from "@/lib/admin/auth";
 import { cn } from "@/lib/utils";
-import logoImg from "@/assets/logo.jpg";
+import logoImg from "@/assets/logo.png";
 
 const NAV = [
   {
@@ -67,7 +67,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <img
               src={logoImg}
               alt="Handicraft House"
-              className="h-10 w-auto rounded-lg bg-white p-0.5 object-contain shadow-xs"
+              width={48}
+              height={48}
+              className="h-11 w-auto rounded-lg bg-white p-0.5 object-contain shadow-xs"
             />
             <div>
               <p className="font-[family-name:var(--font-admin-display)] text-xl tracking-wide text-white">
