@@ -1,17 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Mail, MapPin, Phone } from "lucide-react";
+import logoImg from "@/assets/logo.jpg";
 
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-border bg-secondary/50">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-4 md:px-8">
         <div className="md:col-span-1">
-          <div className="flex items-center gap-2.5">
-            <span className="grad-bamboo flex h-9 w-9 items-center justify-center rounded-xl text-primary-foreground">
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <path d="M9 3v18M15 3v18M9 8h6M9 14h6" strokeLinecap="round" />
-              </svg>
-            </span>
+          <div className="flex items-center gap-3">
+            <img
+              src={logoImg}
+              alt="The Handicraft House"
+              className="h-11 w-auto rounded-lg object-contain bg-white p-0.5 shadow-xs border border-border/50"
+            />
             <span className="font-brand text-[1.35rem] leading-none tracking-tight">
               The Handicraft <span className="text-primary not-italic">House</span>
             </span>

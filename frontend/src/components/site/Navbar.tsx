@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Heart, Menu, ShoppingBag, User2, X } from "lucide-react";
 import { useShop } from "@/lib/shop-store";
+import logoImg from "@/assets/logo.jpg";
 
 const links = [
   { to: "/", label: "Home" },
@@ -37,12 +38,12 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-        <Link to="/" className="flex items-center gap-2.5">
-          <span className="grad-bamboo flex h-9 w-9 items-center justify-center rounded-xl text-primary-foreground">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d="M9 3v18M15 3v18M9 8h6M9 14h6" strokeLinecap="round" />
-            </svg>
-          </span>
+        <Link to="/" className="flex items-center gap-3">
+          <img
+            src={logoImg}
+            alt="The Handicraft House"
+            className="h-10 w-auto rounded-lg object-contain shadow-xs border border-border/50 bg-white"
+          />
           <span className="font-brand text-[1.35rem] leading-none tracking-tight md:text-[1.5rem]">
             The Handicraft <span className="text-primary not-italic">House</span>
           </span>
