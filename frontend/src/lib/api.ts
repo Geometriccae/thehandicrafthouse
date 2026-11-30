@@ -12,12 +12,20 @@ const ADMIN_TOKEN_KEY = "thh_admin_token";
 
 export function getApiBaseUrl(): string {
   if (typeof window !== "undefined") {
-    // On localhost or local dev, prefer relative "/api" (which Vite proxies to local backend on port 5001)
-    if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+    // On localhost, loopback, or local LAN testing (phones/tablets on same Wi-Fi), prefer relative "/api"
+    const host = window.location.hostname;
+    if (
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host.startsWith("192.168.") ||
+      host.startsWith("10.") ||
+      host.startsWith("172.") ||
+      host.endsWith(".local")
+    ) {
       return "/api";
     }
     // On live production site
-    if (window.location.hostname.includes("hostingersite.com") || window.location.hostname.includes("thehandicrafthouse.com")) {
+    if (host.includes("hostingersite.com") || host.includes("thehandicrafthouse.com")) {
       return PRODUCTION_API_URL;
     }
   }

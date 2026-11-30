@@ -5,6 +5,11 @@ import chair from "@/assets/p-chair.jpg";
 import office from "@/assets/p-office.jpg";
 import decor from "@/assets/p-decor.jpg";
 import gift from "@/assets/p-gift.jpg";
+import madhubaniImg from "@/assets/madhubani-art.jpg";
+import sikkiImg from "@/assets/sikki-grass.jpg";
+import lippanImg from "@/assets/lippan-art.jpg";
+import bambooImg from "@/assets/bamboo-crafts.jpg";
+import warliImg from "@/assets/warli-art.jpg";
 import { getApiBaseUrl, PRODUCTION_API_URL } from "@/lib/api";
 
 export type Product = {
@@ -29,25 +34,29 @@ export type Product = {
 };
 
 export type CategoryId =
+  | "utility"
+  | "decor"
+  | "office"
+  | "vastu"
+  | "gifting"
+  | "contemporary"
+  | "accessories"
   | "lighting"
   | "kitchen"
   | "storage"
-  | "furniture"
-  | "office"
-  | "decor"
-  | "gifting";
+  | "furniture";
 
 export function normalizeCategoryId(raw: string | undefined | null): CategoryId {
-  if (!raw) return "lighting";
+  if (!raw) return "utility";
   const s = String(raw).toLowerCase().trim().replace(/^cat_/, "");
-  if (s.includes("light")) return "lighting";
-  if (s.includes("kitchen") || s.includes("dining")) return "kitchen";
-  if (s.includes("storage") || s.includes("basket")) return "storage";
-  if (s.includes("furnitur") || s.includes("chair") || s.includes("table")) return "furniture";
-  if (s.includes("office") || s.includes("desk")) return "office";
-  if (s.includes("decor") || s.includes("décor") || s.includes("wall")) return "decor";
+  if (s.includes("util") || s.includes("kitchen") || s.includes("dining") || s.includes("storage") || s.includes("basket")) return "utility";
+  if (s.includes("decor") || s.includes("décor") || s.includes("wall") || s.includes("mural") || s.includes("light")) return "decor";
+  if (s.includes("office") || s.includes("ambience") || s.includes("desk")) return "office";
+  if (s.includes("vastu") || s.includes("mandala") || s.includes("spiritual")) return "vastu";
   if (s.includes("gift")) return "gifting";
-  return "lighting";
+  if (s.includes("contemp") || s.includes("interior") || s.includes("furnitur") || s.includes("chair") || s.includes("table")) return "contemporary";
+  if (s.includes("accessor") || s.includes("bag") || s.includes("jewel") || s.includes("saree") || s.includes("dupatta") || s.includes("mat")) return "accessories";
+  return "utility";
 }
 
 export const categories: {
@@ -56,13 +65,13 @@ export const categories: {
   blurb: string;
   image: string;
 }[] = [
-  { id: "lighting", name: "Lighting", blurb: "Woven glow for quiet evenings", image: lamp },
-  { id: "kitchen", name: "Kitchen & Dining", blurb: "Everyday rituals, elevated", image: kitchen },
-  { id: "storage", name: "Storage & Baskets", blurb: "Order with warmth", image: storage },
-  { id: "furniture", name: "Furniture", blurb: "Light frames, long lives", image: chair },
-  { id: "office", name: "Office & Desk", blurb: "Calm, focused surfaces", image: office },
-  { id: "decor", name: "Home Décor", blurb: "Texture on every wall", image: decor },
-  { id: "gifting", name: "Gifting", blurb: "Thoughtful, wrapped in care", image: gift },
+  { id: "utility", name: "Utility Crafts", blurb: "Baskets, boxes, trays & everyday kitchen crafts", image: sikkiImg },
+  { id: "decor", name: "Home Décor", blurb: "Madhubani paintings, Lippan murals & wall accents", image: madhubaniImg },
+  { id: "office", name: "Office Ambience", blurb: "Organizers, stationery & calm, focused surfaces", image: bambooImg },
+  { id: "vastu", name: "Vastu Items", blurb: "Pious natural fibers, mandalas & positive energy flows", image: lippanImg },
+  { id: "gifting", name: "Gifts", blurb: "Thoughtful creations carrying blessings & heritage", image: gift },
+  { id: "contemporary", name: "Contemporary Interiors", blurb: "Where ancient craft meets modern living spaces", image: chair },
+  { id: "accessories", name: "Accessories", blurb: "Tote bags, hand-painted dupattas, mats & jewelry", image: warliImg },
 ];
 
 const STORE_PRODUCTS_CACHE_KEY = "thh-store-products-v2";

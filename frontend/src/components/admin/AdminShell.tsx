@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquareHeart,
   Package,
   Settings,
   ShoppingCart,
@@ -14,6 +15,7 @@ import {
 import { useState, type ReactNode } from "react";
 import { useAdminAuth } from "@/lib/admin/auth";
 import { cn } from "@/lib/utils";
+import logoImg from "@/assets/logo.png";
 
 const NAV = [
   {
@@ -40,7 +42,10 @@ const NAV = [
   },
   {
     group: "System",
-    items: [{ to: "/admin/settings", label: "Settings", icon: Settings }],
+    items: [
+      { to: "/admin/feedback", label: "Beta Feedback", icon: MessageSquareHeart },
+      { to: "/admin/settings", label: "Settings", icon: Settings },
+    ],
   },
 ] as const;
 
@@ -58,13 +63,22 @@ export function AdminShell({ children }: { children: ReactNode }) {
         )}
       >
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
-          <div>
-            <p className="font-[family-name:var(--font-admin-display)] text-xl tracking-wide text-white">
-              Handicraft House
-            </p>
-            <p className="mt-0.5 text-xs uppercase tracking-[0.18em] text-[var(--admin-gold)]">
-              Admin Portal
-            </p>
+          <div className="flex items-center gap-3">
+            <img
+              src={logoImg}
+              alt="Handicraft House"
+              width={48}
+              height={48}
+              className="h-11 w-auto rounded-lg bg-white p-0.5 object-contain shadow-xs"
+            />
+            <div>
+              <p className="font-[family-name:var(--font-admin-display)] text-xl tracking-wide text-white">
+                Handicraft House
+              </p>
+              <p className="mt-0.5 text-xs uppercase tracking-[0.18em] text-[var(--admin-gold)]">
+                Admin Portal
+              </p>
+            </div>
           </div>
           <button
             type="button"

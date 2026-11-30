@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { useAdminAuth } from "@/lib/admin/auth";
+import logoImg from "@/assets/logo.png";
 
 export const Route = createFileRoute("/admin/login")({
   head: () => ({
@@ -41,9 +42,13 @@ function AdminLoginPage() {
       />
       <div className="relative w-full max-w-md rounded-3xl border border-[var(--admin-border)] bg-white/90 p-8 shadow-[0_20px_50px_-28px_rgb(18_60_42_/_35%)] backdrop-blur admin-fade-in">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--admin-sidebar)] text-2xl text-[var(--admin-gold)]">
-            🎋
-          </div>
+          <img
+            src={logoImg}
+            alt="Handicraft House Logo"
+            width={88}
+            height={88}
+            className="mx-auto mb-4 h-22 w-auto rounded-2xl bg-white p-1.5 shadow-md object-contain border border-[var(--admin-border)]"
+          />
           <h1 className="font-[family-name:var(--font-admin-display)] text-3xl text-[var(--admin-text)]">
             Handicraft House
           </h1>

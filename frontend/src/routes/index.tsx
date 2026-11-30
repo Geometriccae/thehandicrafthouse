@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Leaf as LeafIcon, Recycle, ShieldCheck, Sprout, Star, Truck } from "lucide-react";
+import { ArrowRight, Compass, HeartHandshake, Leaf as LeafIcon, Sparkles, Sun, Star } from "lucide-react";
 import hero from "@/assets/bamboo-hero.jpg";
 import artisanImg from "@/assets/artisan-bamboo.jpg";
 import { Reveal } from "@/components/site/Reveal";
@@ -7,21 +7,22 @@ import { Leaf } from "@/components/site/Leaf";
 import { ProductCard } from "@/components/site/ProductCard";
 import { useShop } from "@/lib/shop-store";
 import { categories, products } from "@/data/products";
+import { CRAFT_TRADITIONS } from "@/data/crafts";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Handicraft House — Premium Handcrafted Bamboo Living" },
+      { title: "The Handicraft House — Preserving Heritage. Empowering Artisans." },
       {
         name: "description",
         content:
-          "Luxury bamboo lamps, furniture, kitchenware and décor, handwoven by independent artisans. Sustainable, plastic-free, made to last.",
+          "Integrating handicraft into your home and surroundings isn't just a design choice; it's a lifestyle shift toward holistic wellbeing. Authentic Madhubani, Sikki Grass, Lippan, Bamboo, Warli, Mandala & Kerala Mural art.",
       },
-      { property: "og:title", content: "The Handicraft House — Premium Handcrafted Bamboo Living" },
+      { property: "og:title", content: "The Handicraft House — Preserving Heritage. Empowering Artisans." },
       {
         property: "og:description",
         content:
-          "Luxury bamboo lamps, furniture, kitchenware and décor, handwoven by independent artisans.",
+          "Preserving Heritage. Empowering Artisans. Authentic Indian handcrafted creations for home, office and holistic living.",
       },
     ],
   }),
@@ -40,29 +41,29 @@ function Home() {
         <div className="absolute inset-0">
           <img
             src={hero}
-            alt="Handwoven bamboo interior bathed in warm light"
+            alt="Handcrafted Indian heritage interior"
             width={1600}
             height={1000}
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-foreground/75 via-foreground/45 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/50 to-transparent" />
         </div>
         <Leaf className="right-8 top-24 hidden h-40 w-28 text-primary-foreground md:block" />
         <Leaf className="bottom-16 right-40 hidden h-28 w-20 text-primary-foreground lg:block" delay={3} />
 
         <div className="relative mx-auto flex min-h-[86vh] max-w-7xl flex-col justify-center px-5 py-24 md:px-8">
-          <Reveal className="max-w-2xl">
-            <p className="eyebrow !text-[oklch(0.88_0.05_120)]">Handwoven since 1974</p>
-            <h1 className="mt-4 font-display text-5xl leading-[1.05] text-[oklch(0.98_0.014_85)] md:text-7xl">
-              Bamboo, shaped slowly<br />into things you keep.
+          <Reveal className="max-w-3xl">
+            <p className="eyebrow !text-[oklch(0.88_0.05_120)]">THE HANDICRAFT HOUSE</p>
+            <h1 className="mt-4 font-display text-5xl leading-[1.08] text-[oklch(0.98_0.014_85)] md:text-7xl">
+              Preserving Heritage.<br />Empowering Artisans.
             </h1>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-[oklch(0.92_0.02_90)]">
-              Every lamp, basket and chair is cut, cured and woven by hand in small artisan
-              workshops. Fast growing, plastic-free, and quietly beautiful.
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[oklch(0.92_0.02_90)] md:text-lg">
+              Integrating handicraft into your home and surroundings isn't just a design choice;
+              it's a lifestyle shift toward holistic wellbeing.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link to="/shop" className="btn-pill btn-solid">
-                Shop the collection <ArrowRight className="h-4 w-4" />
+                Explore the collection <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/about"
@@ -75,45 +76,75 @@ function Home() {
         </div>
       </section>
 
-      {/* Trust strip */}
-      <section className="border-b border-border bg-secondary/60">
-        <div className="mx-auto grid max-w-7xl gap-6 px-5 py-8 sm:grid-cols-2 md:grid-cols-4 md:px-8">
-          {[
-            { icon: Sprout, label: "Grown in 5 years", sub: "not 50, like hardwood" },
-            { icon: Recycle, label: "Plastic-free", sub: "packaging, always" },
-            { icon: Truck, label: "Carbon-neutral", sub: "delivery worldwide" },
-            { icon: ShieldCheck, label: "10-year care", sub: "free repairs on frames" },
-          ].map((f, i) => (
-            <Reveal key={f.label} delay={i * 80} className="flex items-center gap-3">
-              <f.icon className="h-5 w-5 shrink-0 text-primary" />
-              <div>
-                <p className="font-ui text-sm">{f.label}</p>
-                <p className="text-xs text-muted-foreground">{f.sub}</p>
+      {/* Holistic Wellbeing Principles */}
+      <section className="border-b border-border bg-secondary/50 py-16">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <Reveal className="text-center max-w-2xl mx-auto mb-12">
+            <p className="eyebrow">Living in Harmony</p>
+            <h2 className="mt-2 font-display text-3xl md:text-4xl">
+              A Lifestyle Shift Toward Holistic Wellbeing
+            </h2>
+          </Reveal>
+
+          <div className="grid gap-8 md:grid-cols-3">
+            <Reveal delay={60} className="card-lift rounded-3xl border border-border bg-card p-8">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-5">
+                <Sun className="h-6 w-6" />
               </div>
+              <h3 className="font-display text-2xl">Earth Connection</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Made with mostly natural materials, these products retain an organic warmth. Having
+                these items in your living space serves as a tactile reminder of our connection to
+                nature, helping to reduce stress and promote a sense of grounding.
+              </p>
             </Reveal>
-          ))}
+
+            <Reveal delay={120} className="card-lift rounded-3xl border border-border bg-card p-8">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-5">
+                <Sparkles className="h-6 w-6" />
+              </div>
+              <h3 className="font-display text-2xl">Aura & Energetic Healing</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                In many traditions, natural fibers are believed to hold a pious frequency compared to
+                synthetic materials. Natural crafts elevate your personal space and purify the
+                everyday living atmosphere.
+              </p>
+            </Reveal>
+
+            <Reveal delay={180} className="card-lift rounded-3xl border border-border bg-card p-8">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-5">
+                <Compass className="h-6 w-6" />
+              </div>
+              <h3 className="font-display text-2xl">The Positive Vibe</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Whether it’s a sikki meditation mat or a decorative mandala on the wall, these
+                crafts mirror the principles of purity and simplicity. They create an aesthetic
+                support for holistic healing, mindfulness, and the flow of good energy.
+              </p>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Categories */}
+      {/* Product Categories */}
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">Browse</p>
-            <h2 className="mt-2 font-display text-4xl md:text-5xl">Shop by room, not by trend</h2>
+            <p className="eyebrow">Product Categories</p>
+            <h2 className="mt-2 font-display text-4xl md:text-5xl">Curated for Every Space</h2>
           </div>
-          <Link to="/collections" className="link-underline font-ui text-sm uppercase tracking-[0.14em]">
-            All collections
+          <Link to="/shop" className="link-underline font-ui text-sm uppercase tracking-[0.14em]">
+            Browse all categories
           </Link>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.slice(0, 6).map((c, i) => (
-            <Reveal key={c.id} delay={i * 70}>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {categories.map((c, i) => (
+            <Reveal key={c.id} delay={i * 50}>
               <Link
                 to="/shop"
                 search={{ category: c.id }}
-                className="zoom-frame card-lift group relative block aspect-4/3 overflow-hidden rounded-3xl"
+                className="zoom-frame card-lift group relative block aspect-4/3 overflow-hidden rounded-3xl border border-border"
               >
                 <img
                   src={c.image}
@@ -121,12 +152,12 @@ function Home() {
                   loading="lazy"
                   width={900}
                   height={1100}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-6">
-                  <h3 className="font-display text-2xl text-[oklch(0.98_0.014_85)]">{c.name}</h3>
-                  <p className="mt-1 text-sm text-[oklch(0.9_0.02_90)]">{c.blurb}</p>
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <h3 className="font-display text-xl text-[oklch(0.98_0.014_85)]">{c.name}</h3>
+                  <p className="mt-1 text-xs text-[oklch(0.9_0.02_90)] line-clamp-2">{c.blurb}</p>
                 </div>
               </Link>
             </Reveal>
@@ -134,12 +165,93 @@ function Home() {
         </div>
       </section>
 
-      {/* Bestsellers */}
+      {/* Craft Traditions Showcase */}
+      <section className="border-t border-border bg-secondary/30 py-24">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <Reveal className="text-center max-w-3xl mx-auto">
+            <p className="eyebrow">Timeless Artistry</p>
+            <h2 className="mt-2 font-display text-4xl md:text-5xl">India's Living Heritage</h2>
+            <p className="mt-4 text-muted-foreground">
+              Discover authentic crafts sourced directly from artisan clusters across India,
+              preserving cultural wisdom and ancestral techniques.
+            </p>
+          </Reveal>
+
+          <div className="mt-16 space-y-12">
+            {CRAFT_TRADITIONS.map((tradition, index) => (
+              <Reveal
+                key={tradition.name}
+                delay={index * 60}
+                className="card-lift rounded-3xl border border-border bg-card p-8 md:p-10"
+              >
+                <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] items-start">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="rounded-full bg-primary/10 px-3 py-1 font-ui text-xs font-semibold uppercase tracking-wider text-primary">
+                        {tradition.origin}
+                      </span>
+                      <h3 className="font-display text-3xl">{tradition.name}</h3>
+                    </div>
+                    <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                      {tradition.description}
+                    </p>
+                    <div className="mt-4 rounded-2xl bg-secondary/60 p-4 border border-border/60">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                        Cultural Significance
+                      </p>
+                      <p className="mt-1 text-sm text-foreground/80">
+                        {tradition.culturalSignificance}
+                      </p>
+                    </div>
+
+                    {tradition.image && (
+                      <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-background shadow-xs">
+                        <div className="relative aspect-[16/10] overflow-hidden">
+                          <img
+                            src={tradition.image}
+                            alt={`${tradition.name} handcrafted reference`}
+                            className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="rounded-2xl border border-border bg-background p-6">
+                    <p className="font-ui text-xs uppercase tracking-wider text-muted-foreground">
+                      Handcrafted Creations
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {tradition.products.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-full border border-border bg-secondary/80 px-3 py-1 font-ui text-xs text-foreground"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                    <Link
+                      to="/shop"
+                      search={{ category: tradition.categoryLink as any }}
+                      className="mt-6 inline-flex items-center gap-2 font-ui text-xs uppercase tracking-wider text-primary hover:underline"
+                    >
+                      Shop {tradition.name} pieces <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products */}
       <section className="grad-warm border-y border-border">
         <div className="mx-auto max-w-7xl px-5 py-24 md:px-8">
           <Reveal className="text-center">
-            <p className="eyebrow">Loved most</p>
-            <h2 className="mt-2 font-display text-4xl md:text-5xl">This season's favourites</h2>
+            <p className="eyebrow">Handpicked Creations</p>
+            <h2 className="mt-2 font-display text-4xl md:text-5xl">Featured in the Studio</h2>
           </Reveal>
           {bestsellers.length > 0 ? (
             <>
@@ -164,12 +276,12 @@ function Home() {
         </div>
       </section>
 
-      {/* Artisan story */}
+      {/* Mission / Artisans band */}
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 md:grid-cols-2 md:px-8">
         <Reveal className="zoom-frame overflow-hidden rounded-[2rem]">
           <img
             src={artisanImg}
-            alt="Artisan weaving bamboo strips in a sunlit workshop"
+            alt="Artisans crafting heritage pieces with natural fibers"
             loading="lazy"
             width={1200}
             height={1200}
@@ -177,20 +289,21 @@ function Home() {
           />
         </Reveal>
         <Reveal delay={120}>
-          <p className="eyebrow">The makers</p>
+          <p className="eyebrow">Our Mission</p>
           <h2 className="mt-2 font-display text-4xl leading-tight md:text-5xl">
-            Nine hours of weaving for a single shade.
+            Preserving Heritage. Empowering Artisans.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-            We work with 42 artisan families across Assam, Bali, Kyoto and Hue. Every maker sets
-            their own price, signs their own work, and keeps their own pattern. Nothing here is
-            mass produced — and the small differences are the point.
+            We work directly with artisan communities and craft clusters across India, sourcing
+            authentic handcrafted products from their places of origin. Every purchase helps support
+            artisan families, preserve traditional skills, and keep centuries-old craft traditions
+            alive for future generations.
           </p>
           <div className="mt-8 grid grid-cols-3 gap-6 border-t border-border pt-8">
             {[
-              { n: "42", l: "artisan families" },
-              { n: "5 yrs", l: "bamboo maturity" },
-              { n: "0", l: "plastic in packaging" },
+              { n: "100%", l: "Ethical & Fair" },
+              { n: "Natural", l: "Biodegradable" },
+              { n: "Direct", l: "From Artisans" },
             ].map((s) => (
               <div key={s.l}>
                 <p className="font-display text-3xl text-primary">{s.n}</p>
@@ -200,57 +313,58 @@ function Home() {
               </div>
             ))}
           </div>
-          <Link to="/artisans" className="btn-pill btn-solid mt-9">
-            Meet the artisans
+          <Link to="/about" className="btn-pill btn-solid mt-9">
+            Read our story
           </Link>
         </Reveal>
       </section>
 
-      {/* Sustainability band */}
+      {/* Philosophy banner */}
       <section className="grad-bamboo relative overflow-hidden">
         <Leaf className="-left-6 top-6 h-48 w-32 text-primary-foreground" />
         <Leaf className="-right-4 bottom-0 h-56 w-36 text-primary-foreground" delay={4} />
         <div className="relative mx-auto max-w-4xl px-5 py-24 text-center md:px-8">
           <Reveal>
-            <LeafIcon className="mx-auto h-6 w-6 text-primary-foreground" />
+            <HeartHandshake className="mx-auto h-8 w-8 text-primary-foreground" />
             <h2 className="mt-5 font-display text-4xl text-primary-foreground md:text-5xl">
-              A material that grows back before you finish the room.
+              When you choose handcrafted, you become part of a larger story.
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-[oklch(0.95_0.02_120)]">
-              Bamboo regenerates from its own root system, absorbs up to 35% more CO₂ than an
-              equivalent stand of trees, and needs no replanting. We harvest only mature culms.
+              A story of culture, sustainability, empowerment, and heritage preservation. Discover
+              lesser-known crafts, revive dying art forms, and create living spaces that reflect
+              natural harmony.
             </p>
             <Link
-              to="/sustainability"
+              to="/shop"
               className="btn-pill mt-9 bg-[oklch(0.98_0.014_85)] text-primary hover:opacity-95"
             >
-              Read our impact report
+              Explore our handmade collections
             </Link>
           </Reveal>
         </div>
       </section>
 
-      {/* Reviews */}
+      {/* Community reviews */}
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8">
         <Reveal className="text-center">
           <p className="eyebrow">Kind words</p>
-          <h2 className="mt-2 font-display text-4xl md:text-5xl">From homes like yours</h2>
+          <h2 className="mt-2 font-display text-4xl md:text-5xl">From Homes Embracing Craft</h2>
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
             {
-              q: "The pendant lamp changed the whole feeling of our living room. The shadows it casts are unreal.",
-              n: "Ilse V.",
-              c: "Rotterdam",
+              q: "The Sikki grass baskets and Madhubani artwork have transformed the aura of our home. You can feel the purity of the natural fibers.",
+              n: "Ananya S.",
+              c: "New Delhi",
             },
             {
-              q: "You can feel the hours in it. Third piece I've bought and every one arrived perfectly wrapped.",
-              n: "Marcus O.",
-              c: "Melbourne",
+              q: "The Lippan mural reflects afternoon light so beautifully. Knowing it supports an artisan family in Gujarat makes it priceless.",
+              n: "Rohan M.",
+              c: "Ahmedabad",
             },
             {
-              q: "I ordered the gift box for my mother and she called me twice about the note card.",
-              n: "Priya S.",
+              q: "Authentic, biodegradable, and exceptionally well made. The Handicraft House is doing essential work keeping Indian traditions alive.",
+              n: "Meera K.",
               c: "Bengaluru",
             },
           ].map((r, i) => (

@@ -21,6 +21,7 @@ import { Footer } from "@/components/site/Footer";
 import { CartDrawer } from "@/components/site/CartDrawer";
 import { AuthModal } from "@/components/site/AuthModal";
 import { FloatingContact } from "@/components/site/FloatingContact";
+import { BetaFeedbackWidget } from "@/components/site/BetaFeedbackWidget";
 
 function NotFoundComponent() {
   return (
@@ -79,11 +80,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "The Handicraft House — Premium Handcrafted Bamboo" },
+      { title: "The Handicraft House — Preserving Heritage. Empowering Artisans." },
       {
         name: "description",
         content:
-          "Handcrafted bamboo lighting, furniture, storage and gifts made by independent artisans.",
+          "Preserving Heritage. Empowering Artisans. Authentic Indian handcrafted creations for home, office and holistic living.",
       },
       { name: "author", content: "The Handicraft House" },
       { property: "og:type", content: "website" },
@@ -156,6 +157,7 @@ function RootComponent() {
             <CartDrawer />
             <AuthModal />
             <FloatingContact />
+            <BetaFeedbackWidget />
           </ShopProvider>
         )}
       </AdminAuthProvider>
