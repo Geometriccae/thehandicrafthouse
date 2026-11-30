@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Integrating handicraft into your home and surroundings isn't just a design choice; it's a lifestyle shift toward holistic wellbeing. Authentic Madhubani, Sikki Grass, Lippan, Bamboo & Warli art.",
+          "Integrating handicraft into your home and surroundings isn't just a design choice; it's a lifestyle shift toward holistic wellbeing. Authentic Madhubani, Sikki Grass, Lippan, Bamboo, Warli, Mandala & Kerala Mural art.",
       },
       { property: "og:title", content: "The Handicraft House — Preserving Heritage. Empowering Artisans." },
       {

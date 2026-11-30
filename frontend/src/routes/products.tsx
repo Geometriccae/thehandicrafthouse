@@ -14,7 +14,7 @@ export const Route = createFileRoute("/products")({
       {
         name: "description",
         content:
-          "Explore traditional craft lineages and discover what products are available in our shop: Madhubani Art, Sikki Grass Crafts, Lippan Art, Bamboo Crafts, and Warli Art.",
+          "Explore traditional craft lineages and discover what products are available in our shop: Madhubani Art, Sikki Grass Crafts, Lippan Art, Bamboo Crafts, Warli Art, Mandala Art, and Kerala Murals.",
       },
       { property: "og:title", content: "Products & Craft Traditions — The Handicraft House" },
       {

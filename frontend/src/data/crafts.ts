@@ -11,8 +11,8 @@ export type CraftTradition = {
   culturalSignificance: string;
   products: string[];
   categoryLink: string;
-  image: string;
-  referenceCaption: string;
+  image?: string;
+  referenceCaption?: string;
 };
 
 export const CRAFT_TRADITIONS: CraftTradition[] = [
@@ -118,5 +118,40 @@ export const CRAFT_TRADITIONS: CraftTradition[] = [
     image: warliImg,
     referenceCaption:
       "Hand-painted terracotta mugs, artisanal canvas tote bag with Tarpa dance motif, coasters, and tribal stationery.",
+  },
+  {
+    name: "Mandala Art",
+    origin: "Spiritual Tradition",
+    description:
+      "A timeless artistic tradition centred around intricate geometric patterns that symbolize balance, harmony, and spiritual well-being. Each design reflects mindfulness and creativity, transforming simple forms into visually captivating works of art.",
+    culturalSignificance:
+      "Centered on intricate sacred geometry that symbolizes balance, harmony, and spiritual well-being, reflecting mindfulness and positive energy flow.",
+    products: [
+      "Tea coasters",
+      "Trays",
+      "Wall clocks",
+      "Notebooks",
+      "Lamps",
+      "Planters",
+      "Tableware",
+      "Home décor accessories",
+    ],
+    categoryLink: "vastu",
+  },
+  {
+    name: "Kerala Murals",
+    origin: "Kerala",
+    description:
+      "A classical painting tradition of Kerala, renowned for its vibrant colours, intricate detailing, and depictions of mythological stories, deities, and spiritual themes. Rooted in temple and palace traditions, it reflects the rich cultural and artistic heritage of the region.",
+    culturalSignificance:
+      "Rooted in ancient temple and palace fresco traditions, renowned for vibrant natural colours and depictions of deities, mythology, and spiritual heritage.",
+    products: [
+      "Wall plates",
+      "Bookmarks",
+      "Lamps",
+      "Clocks",
+      "Home décor accessories",
+    ],
+    categoryLink: "decor",
   },
 ];
